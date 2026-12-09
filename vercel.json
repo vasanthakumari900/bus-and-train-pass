@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    {
+      "source": "/((?!css/|js/|favicon\\.ico).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
