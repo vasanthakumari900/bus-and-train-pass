@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chennai Transit Pass - Bus & Train</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="animated-bg">
+    <div class="floating-shape shape1">🚌</div>
+    <div class="floating-shape shape2">🚆</div>
+    <div class="floating-shape shape3">🚌</div>
+    <div class="floating-shape shape4">🚆</div>
+    <div class="floating-shape shape5">🎫</div>
+    <div class="floating-shape shape6">🚌</div>
+  </div>
+
+  <!-- Particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Login Page -->
+  <div id="loginPage" class="page active">
+    <div class="auth-container">
+      <div class="auth-card card-3d">
+        <div class="card-shine"></div>
+        <div class="logo-section">
+          <div class="logo-icons">
+            <span class="logo-bus">🚌</span>
+            <span class="logo-train">🚆</span>
+          </div>
+          <h1 class="logo-title">Chennai Transit Pass</h1>
+          <p class="logo-subtitle">Your Digital Travel Companion</p>
+        </div>
+        
+        <div id="loginForm" class="auth-form">
+          <h2>Welcome Back</h2>
+          <form onsubmit="handleLogin(event)">
+            <div class="input-group input-3d">
+              <input type="email" id="loginEmail" required placeholder=" ">
+              <label>Email Address</label>
+              <span class="input-icon">📧</span>
+            </div>
+            <div class="input-group input-3d">
+              <input type="password" id="loginPassword" required placeholder=" ">
+              <label>Password</label>
+              <span class="input-icon">🔒</span>
+            </div>
+            <button type="submit" class="btn-submit btn-3d">
+              <span>Login</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+          <p class="auth-switch">Don't have an account? <a href="#" onclick="showSignup()">Sign Up</a></p>
+        </div>
+
+        <div id="signupForm" class="auth-form hidden">
+          <h2>Create Account</h2>
+          <form onsubmit="handleSignup(event)">
+            <div class="input-group input-3d">
+              <input type="text" id="signupName" required placeholder=" ">
+              <label>Full Name</label>
+              <span class="input-icon">👤</span>
+            </div>
+            <div class="input-group input-3d">
+              <input type="email" id="signupEmail" required placeholder=" ">
+              <label>Email Address</label>
+              <span class="input-icon">📧</span>
+            </div>
+            <div class="input-group input-3d">
+              <input type="tel" id="signupPhone" required placeholder=" ">
+              <label>Phone Number</label>
+              <span class="input-icon">📱</span>
+            </div>
+            <div class="input-group input-3d">
+              <input type="password" id="signupPassword" required placeholder=" ">
+              <label>Password</label>
+              <span class="input-icon">🔒</span>
+            </div>
+            <button type="submit" class="btn-submit btn-3d">
+              <span>Sign Up</span>
+              <span class="btn-icon">→</span>
+            </button>
+          </form>
+          <p class="auth-switch">Already have an account? <a href="#" onclick="showLogin()">Login</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Page -->
+  <div id="bookingPage" class="page">
+    <nav class="navbar navbar-3d">
+      <div class="nav-brand">
+        <span>🚌</span><span>🚆</span>
+        <span>Chennai Transit</span>
+      </div>
+      <div class="nav-user">
+        <span id="userName">Welcome, User</span>
+        <button onclick="logout()" class="btn-logout btn-3d-small">Logout</button>
+      </div>
+    </nav>
+
+    <div class="booking-container">
+      <div class="booking-header">
+        <h1>Book Your Pass</h1>
+        <p>Select your travel preferences</p>
+      </div>
+
+      <div class="transport-selector">
+        <button class="transport-btn transport-3d active" onclick="selectTransport('bus')" id="busBtn">
+          <span class="transport-icon">🚌</span>
+          <span>Bus Pass</span>
+        </button>
+        <button class="transport-btn transport-3d" onclick="selectTransport('train')" id="trainBtn">
+          <span class="transport-icon">🚆</span>
+          <span>Train Pass</span>
+        </button>
+      </div>
+
+      <form id="bookingForm" class="booking-form form-3d" onsubmit="proceedToPayment(event)">
+        <div class="form-section">
+          <h3>Passenger Details</h3>
+          <div class="form-grid">
+            <div class="input-group input-3d">
+              <input type="text" id="passengerName" required placeholder=" ">
+              <label>Passenger Name</label>
+            </div>
+            <div class="input-group input-3d">
+              <input type="number" id="passengerAge" required min="1" max="120" placeholder=" ">
+              <label>Age</label>
+            </div>
+            <div class="input-group select-group input-3d">
+              <select id="passengerGender" required>
+                <option value="" disabled selected>Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+              <label>Gender</label>
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-top: 20px;">
+            <div class="input-group input-3d">
+              <input type="text" id="passengerAadhar" required placeholder=" " maxlength="14" oninput="formatAadhar(this)">
+              <label>Aadhar Number</label>
+              <span class="input-icon">🪪</span>
+            </div>
+            <div class="input-group input-3d">
+              <input type="tel" id="passengerMobile" required placeholder=" " maxlength="10" pattern="[0-9]{10}">
+              <label>Mobile Number</label>
+              <span class="input-icon">📱</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Pass Type</h3>
+          <div class="pass-options" id="passOptions">
+            <!-- Bus Pass Options -->
+            <div class="pass-option pass-3d bus-option" data-type="monthly" data-price="270">
+              <div class="pass-radio"></div>
+              <div class="pass-info">
+                <span class="pass-name">Monthly Pass</span>
+                <span class="pass-desc">30 days validity</span>
+              </div>
+              <span class="pass-price">₹270</span>
+            </div>
+            <div class="pass-option pass-3d bus-option" data-type="unlimited" data-price="1000">
+              <div class="pass-radio"></div>
+              <div class="pass-info">
+                <span class="pass-name">Unlimited Travel</span>
+                <span class="pass-desc">Travel anywhere in Chennai</span>
+              </div>
+              <span class="pass-price">₹1000</span>
+            </div>
+            <!-- Train Pass Options (hidden by default) -->
+            <div class="pass-option pass-3d train-option hidden" data-type="monthly" data-price="185">
+              <div class="pass-radio"></div>
+              <div class="pass-info">
+                <span class="pass-name">Monthly Pass</span>
+                <span class="pass-desc">30 days validity</span>
+              </div>
+              <span class="pass-price">₹185</span>
+            </div>
+            <div class="pass-option pass-3d train-option hidden" data-type="3months" data-price="500">
+              <div class="pass-radio"></div>
+              <div class="pass-info">
+                <span class="pass-name">3 Months Pass</span>
+                <span class="pass-desc">90 days validity</span>
+              </div>
+              <span class="pass-price">₹500</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Route Details</h3>
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+            <div class="input-group select-group input-3d">
+              <select id="boardingPoint" required>
+                <option value="" disabled selected>Select Boarding Point</option>
+                <option value="Chennai Central">Chennai Central</option>
+              </select>
+              <label>Boarding Point</label>
+            </div>
+            <div class="input-group select-group input-3d">
+              <select id="destination" required>
+                <option value="" disabled selected>Select Destination</option>
+                <option value="Koyambedu">Koyambedu</option>
+                <option value="Anna Nagar">Anna Nagar</option>
+                <option value="Avadi">Avadi</option>
+              </select>
+              <label>Destination</label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-proceed btn-3d">
+          <span>Proceed to Payment</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Payment Page -->
+  <div id="paymentPage" class="page">
+    <nav class="navbar navbar-3d">
+      <div class="nav-brand">
+        <span>🚌</span><span>🚆</span>
+        <span>Chennai Transit</span>
+      </div>
+      <button onclick="goBack('bookingPage')" class="btn-back btn-3d-small">← Back</button>
+    </nav>
+
+    <div class="payment-container">
+      <div class="payment-summary summary-3d">
+        <h2>Payment Summary</h2>
+        <div class="summary-details">
+          <div class="summary-item">
+            <span>Pass Type</span>
+            <span id="summaryPassType">-</span>
+          </div>
+          <div class="summary-item">
+            <span>Route</span>
+            <span id="summaryRoute">-</span>
+          </div>
+          <div class="summary-item">
+            <span>Passenger</span>
+            <span id="summaryPassenger">-</span>
+          </div>
+          <div class="summary-item">
+            <span>Mobile</span>
+            <span id="summaryMobile">-</span>
+          </div>
+          <div class="summary-item">
+            <span>Aadhar</span>
+            <span id="summaryAadhar">-</span>
+          </div>
+          <div class="summary-item total">
+            <span>Total Amount</span>
+            <span id="summaryAmount">₹0</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-methods">
+        <h3>Select Payment Method</h3>
+        <div class="payment-options">
+          <div class="payment-option payment-3d" onclick="selectPayment('gpay')">
+            <div class="payment-logo gpay">G Pay</div>
+            <span>Google Pay</span>
+          </div>
+          <div class="payment-option payment-3d" onclick="selectPayment('paytm')">
+            <div class="payment-logo paytm">Paytm</div>
+            <span>Paytm</span>
+          </div>
+          <div class="payment-option payment-3d" onclick="selectPayment('phonepe')">
+            <div class="payment-logo phonepe">PhonePe</div>
+            <span>PhonePe</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- OTP Section -->
+      <div id="otpSection" class="otp-section otp-3d hidden">
+        <h3>Enter OTP</h3>
+        <p>We've sent a 6-digit OTP to your registered mobile number</p>
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" class="otp-input" data-index="0">
+          <input type="text" maxlength="1" class="otp-input" data-index="1">
+          <input type="text" maxlength="1" class="otp-input" data-index="2">
+          <input type="text" maxlength="1" class="otp-input" data-index="3">
+          <input type="text" maxlength="1" class="otp-input" data-index="4">
+          <input type="text" maxlength="1" class="otp-input" data-index="5">
+        </div>
+        <button onclick="verifyOTP()" class="btn-verify btn-3d">Verify OTP</button>
+        <p class="resend-otp">Didn't receive OTP? <a onclick="resendOTP()">Resend</a></p>
+      </div>
+
+      <div id="qrSection" class="qr-section qr-3d hidden">
+        <h3>Scan QR Code to Pay</h3>
+        <div class="qr-pass-info">
+          <div class="qr-pass-type" id="qrPassType">Monthly Pass</div>
+          <div class="qr-pass-amount" id="qrAmount">₹0</div>
+        </div>
+        <div class="qr-code" id="qrCode"></div>
+        <p class="qr-instruction">Scan with any UPI app to complete payment</p>
+        <button onclick="confirmPayment()" class="btn-confirm btn-3d">I've Completed Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Page -->
+  <div id="ticketPage" class="page">
+    <nav class="navbar navbar-3d">
+      <div class="nav-brand">
+        <span>🚌</span><span>🚆</span>
+        <span>Chennai Transit</span>
+      </div>
+    </nav>
+
+    <div class="ticket-container">
+      <div class="success-animation">
+        <div class="checkmark">✓</div>
+        <h2>Payment Successful!</h2>
+      </div>
+
+      <div class="ticket ticket-3d" id="ticket">
+        <div class="ticket-header">
+          <div class="ticket-logo">
+            <span id="ticketIcon">🚌</span>
+            <span>Chennai Transit Pass</span>
+          </div>
+          <div class="ticket-id" id="ticketId">CTP-000000</div>
+        </div>
+        
+        <div class="ticket-body">
+          <div class="ticket-row">
+            <div class="ticket-field">
+              <span class="field-label">Passenger Name</span>
+              <span class="field-value" id="ticketName">-</span>
+            </div>
+            <div class="ticket-field">
+              <span class="field-label">Age / Gender</span>
+              <span class="field-value" id="ticketAgeGender">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-field">
+              <span class="field-label">Aadhar Number</span>
+              <span class="field-value" id="ticketAadhar">-</span>
+            </div>
+            <div class="ticket-field">
+              <span class="field-label">Mobile Number</span>
+              <span class="field-value" id="ticketMobile">-</span>
+            </div>
+          </div>
+          
+          <div class="ticket-row">
+            <div class="ticket-field">
+              <span class="field-label">Pass Type</span>
+              <span class="field-value" id="ticketPassType">-</span>
+            </div>
+            <div class="ticket-field">
+              <span class="field-label">Transport</span>
+              <span class="field-value" id="ticketTransport">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-route">
+            <div class="route-point">
+              <span class="route-label">From</span>
+              <span class="route-value" id="ticketFrom">-</span>
+            </div>
+            <div class="route-arrow">→</div>
+            <div class="route-point">
+              <span class="route-label">To</span>
+              <span class="route-value" id="ticketTo">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-row">
+            <div class="ticket-field">
+              <span class="field-label">Valid From</span>
+              <span class="field-value" id="ticketValidFrom">-</span>
+            </div>
+            <div class="ticket-field">
+              <span class="field-label">Valid Until</span>
+              <span class="field-value" id="ticketValidUntil">-</span>
+            </div>
+          </div>
+
+          <div class="ticket-amount">
+            <span>Amount Paid</span>
+            <span id="ticketAmount">₹0</span>
+          </div>
+        </div>
+
+        <div class="ticket-qr">
+          <div class="mini-qr" id="ticketQR"></div>
+        </div>
+
+        <div class="ticket-footer">
+          <p>Show this pass to the conductor/checker</p>
+          <p class="ticket-date">Generated on: <span id="ticketDate">-</span></p>
+        </div>
+      </div>
+
+      <div class="ticket-actions">
+        <button onclick="downloadTicket()" class="btn-download btn-3d">
+          <span>📥</span> Download Ticket
+        </button>
+        <button onclick="bookAnother()" class="btn-another btn-3d">
+          <span>🎫</span> Book Another Pass
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
